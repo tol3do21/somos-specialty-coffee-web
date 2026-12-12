@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOMOS Specialty Coffee · Sucre</title>
+<meta name="description" content="SOMOS Specialty Coffee, cafetería de especialidad y pastelería artesanal en Sucre, Bolivia. Apagamos el letrero para remodelar: pide tu pase de reapertura.">
+<link rel="canonical" href="https://somoscoffe.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SOMOS apagó el letrero. Volvemos pronto.">
+<meta property="og:description" content="Estamos remodelando. Los primeros en pedir su pase de reapertura tienen descuento.">
+<meta property="og:url" content="https://somoscoffe.com/">
+<meta property="og:image" content="https://somoscoffe.com/assets/instagram/post-5.jpg">
+<meta name="theme-color" content="#0e0e0d">
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GK6LQ2MV67"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GK6LQ2MV67');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "SOMOS Specialty Coffee",
+  "url": "https://somoscoffe.com/",
+  "image": "https://somoscoffe.com/assets/instagram/post-5.jpg",
+  "telephone": "+59177131579",
+  "email": "somos.pasteleriacafeteria@gmail.com",
+  "servesCuisine": ["Café de especialidad", "Pastelería artesanal"],
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Km 7 #73, Local del Obelisco",
+    "addressLocality": "Sucre",
+    "addressRegion": "Chuquisaca",
+    "addressCountry": "BO"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": -19.043792, "longitude": -65.262736 },
+  "award": "Puesto #74 — South America's 100 Best Coffee Shops 2025",
+  "sameAs": [
+    "https://www.instagram.com/somos_specialty_coffee/",
+    "https://www.facebook.com/p/Somos-Pasteler%C3%ADa-y-Cafeter%C3%ADa-100090175716587/"
+  ]
+}
+</script>
+
+<style>
+/* ============ TOKENS ============
+   Para adaptar a la nueva marca: cambiar solo estas variables. */
+:root{
+  --tinta:#0e0e0d;      /* fondo oscuro, texto principal */
+  --carbon:#1c1c1a;     /* superficies oscuras */
+  --hueso:#ecebe7;      /* fondo claro */
+  --piedra:#bdbbb5;     /* bordes, texto suave sobre oscuro */
+  --grafito:#5a5a55;    /* texto secundario sobre claro */
+  --luz:#fff3d6;        /* el brillo del letrero */
+
+  --f-display:"Archivo", system-ui, sans-serif;
+  --f-body:"Instrument Sans", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, monospace;
+
+  --wrap:1240px;
+  --pad:clamp(20px,5vw,64px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--hueso);color:var(--tinta);font-family:var(--f-body);font-size:17px;line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* logo: círculo partido */
+.mark{width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);flex:none}
+
+/* ============ NAV ============ */
+.nav{position:absolute;inset:0 0 auto;z-index:5;color:var(--hueso)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-weight:700;font-stretch:125%;letter-spacing:.08em;font-size:15px}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;font-size:14px;opacity:.75}
+.nav ul a:hover{opacity:1}
+.status{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(236,235,231,.25);border-radius:99px;padding:6px 12px}
+.status i{width:7px;height:7px;border-radius:50%;background:#7a7a73}
+body.abierto .status i{background:#9be29b;box-shadow:0 0 8px #9be29b}
+@media (max-width:860px){.nav ul{display:none}.status{margin-left:auto}}
+@media (max-width:420px){.status{font-size:10px;letter-spacing:.08em;padding:5px 10px}}
+
+/* ============ HERO: el letrero ============ */
+.hero{position:relative;min-height:100svh;background:var(--tinta);color:var(--hueso);display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:120px 0 72px}
+.hero::before{ /* el muro donde cuelga el letrero */
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 45% at 50% 38%, rgba(255,243,214,var(--halo,.0)) 0%, transparent 70%);
+  transition:background 1.2s;pointer-events:none}
+.sign{display:flex;justify-content:center;gap:clamp(2px,1vw,14px);margin:0;font-family:var(--f-display);font-weight:800;font-stretch:125%;font-size:clamp(64px,17vw,240px);line-height:.9;letter-spacing:-.01em;user-select:none}
+@media (max-width:600px){.sign{font-stretch:100%;font-size:19vw;gap:1px}.sign-sub{max-width:calc(100% - 2*var(--pad))}}
+.sign span{
+  color:transparent;
+  -webkit-text-stroke:1.5px rgba(236,235,231,.22);
+  transition:color .25s, -webkit-text-stroke-color .25s, text-shadow .25s}
+.sign span.on{
+  color:var(--luz);-webkit-text-stroke-color:var(--luz);
+  text-shadow:0 0 6px rgba(255,243,214,.9),0 0 28px rgba(255,220,150,.55),0 0 80px rgba(255,200,120,.35)}
+.sign-sub{display:flex;justify-content:space-between;width:100%;max-width:min(980px,92vw);margin:22px auto 0;color:var(--piedra)}
+.hero-copy{text-align:center;max-width:640px;margin:56px auto 0;padding:0 var(--pad)}
+.hero-copy h1{font-family:var(--f-display);font-weight:500;font-stretch:100%;font-size:clamp(28px,3.6vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}
+.hero-copy p{margin:0;color:var(--piedra)}
+
+.count{display:flex;justify-content:center;gap:clamp(18px,4vw,48px);margin:44px 0 0;font-family:var(--f-mono)}
+.count div{text-align:center}
+.count b{display:block;font-weight:400;font-size:clamp(34px,5vw,56px);line-height:1;font-variant-numeric:tabular-nums}
+.count small{display:block;margin-top:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--piedra)}
+.count-tba{margin:44px auto 0;text-align:center;font-family:var(--f-mono)}
+.count-tba b{display:block;font-weight:400;font-size:clamp(22px,3vw,32px);letter-spacing:.04em}
+.count-tba small{color:var(--piedra);font-size:13px}
+
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid currentColor;transition:background .2s,color .2s}
+.btn-luz{background:var(--luz);color:var(--tinta);border-color:var(--luz)}
+.btn-luz:hover{background:#fff}
+.btn-linea:hover{background:var(--hueso);color:var(--tinta)}
+.btn-tinta{background:var(--tinta);color:var(--hueso);border-color:var(--tinta)}
+.btn-tinta:hover{background:transparent;color:var(--tinta)}
+
+/* ============ SECCIONES ============ */
+section{padding:clamp(88px,12vw,160px) 0}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:48px;color:var(--grafito)}
+.sec-head::after{content:"";flex:1;height:1px;background:currentColor;opacity:.3}
+h2{font-family:var(--f-display);font-weight:700;font-stretch:110%;font-size:clamp(36px,5.4vw,72px);line-height:1;letter-spacing:-.025em;margin:0}
+
+/* Pase */
+.pase{background:var(--tinta);color:var(--hueso);padding-top:0}
+.pase .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,96px);align-items:center}
+.pase h2{margin-bottom:20px}
+.pase p{color:var(--piedra);max-width:46ch}
+.ticket{position:relative;background:var(--hueso);color:var(--tinta);border-radius:18px;padding:32px;display:grid;grid-template-columns:1fr auto;gap:24px;
+  -webkit-mask:radial-gradient(circle 14px at 0 62%,transparent 98%,#000) left/51% 100% no-repeat, radial-gradient(circle 14px at 100% 62%,transparent 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 14px at 0 62%,transparent 98%,#000) left/51% 100% no-repeat, radial-gradient(circle 14px at 100% 62%,transparent 98%,#000) right/51% 100% no-repeat}
+.ticket .t-title{font-family:var(--f-display);font-weight:800;font-stretch:125%;font-size:30px;line-height:1;letter-spacing:.02em}
+.ticket .t-big{width:84px;height:84px;border:2px solid var(--tinta);border-radius:50%;background:linear-gradient(90deg,var(--tinta) 50%,transparent 50%)}
+.ticket .t-foot{grid-column:1/-1;border-top:1.5px dashed rgba(14,14,13,.35);padding-top:20px;margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ticket .t-foot strong{display:block;font-family:var(--f-mono);font-weight:500;font-size:22px}
+.pase .fine{font-size:13px;margin-top:18px;color:#8b8a84}
+@media (max-width:860px){.pase .grid{grid-template-columns:1fr}}
+
+/* Somos */
+.somos-line{font-family:var(--f-display);font-weight:800;font-stretch:125%;font-size:clamp(44px,9vw,128px);line-height:.95;letter-spacing:-.02em;margin:0 0 64px}
+.somos-line .palabra{display:inline-block;font-weight:300;font-stretch:62%;font-style:normal;min-width:4ch}
+.somos-line .palabra.sale{animation:sale .35s ease-in forwards}
+.somos-line .palabra.entra{animation:entra .45s ease-out}
+@keyframes sale{to{opacity:0;transform:translateY(-.25em)}}
+@keyframes entra{from{opacity:0;transform:translateY(.25em)}}
+.historia{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,6vw,96px);align-items:start}
+.historia figure{margin:0}
+.historia img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;filter:grayscale(.15)}
+.historia figcaption{margin-top:12px;color:var(--grafito)}
+.historia .txt p{margin:0 0 1.1em;max-width:58ch}
+.historia .txt p.lead{font-size:clamp(20px,2vw,24px);line-height:1.4;color:var(--tinta)}
+.firmas{display:flex;gap:28px;margin-top:32px;padding-top:24px;border-top:1px solid rgba(14,14,13,.2)}
+.firmas b{display:block;font-family:var(--f-display);font-stretch:110%;font-size:20px}
+.firmas span{font-size:14px;color:var(--grafito)}
+@media (max-width:860px){.historia{grid-template-columns:1fr}}
+
+/* Reconocimiento */
+.premio{background:var(--carbon);color:var(--hueso)}
+.premio .grid{display:grid;grid-template-columns:auto 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.premio .num{font-family:var(--f-display);font-weight:200;font-stretch:62%;font-size:clamp(160px,28vw,380px);line-height:.8;letter-spacing:-.04em}
+.premio .num sup{font-size:.22em;font-weight:400;vertical-align:top;margin-right:.08em;position:relative;top:.35em}
+.premio h3{font-family:var(--f-display);font-stretch:110%;font-weight:600;font-size:clamp(24px,2.6vw,34px);line-height:1.15;margin:12px 0 16px}
+.premio p{color:var(--piedra);max-width:50ch;margin:0}
+.hitos{list-style:none;padding:0;margin:40px 0 0;border-top:1px solid rgba(236,235,231,.18)}
+.hitos li{display:grid;grid-template-columns:80px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid rgba(236,235,231,.18)}
+.hitos .label{color:var(--piedra);padding-top:3px}
+@media (max-width:860px){.premio .grid{grid-template-columns:1fr}}
+
+/* Carta */
+.carta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:1px solid rgba(14,14,13,.25)}
+.carta-grid div{padding:28px 24px 32px 0;border-bottom:1px solid rgba(14,14,13,.25)}
+.carta-grid h3{font-family:var(--f-display);font-stretch:110%;font-weight:600;font-size:24px;line-height:1.1;margin:0 0 8px}
+.carta-grid p{margin:0;color:var(--grafito);font-size:15px}
+.carta-nota{margin-top:24px;color:var(--grafito)}
+
+/* Métodos */
+.metodos{background:var(--tinta);color:var(--hueso)}
+.metodos .intro{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+.metodos .intro p{color:var(--piedra);margin:0;max-width:48ch}
+.met-list{list-style:none;padding:0;margin:0}
+.met-list li{display:grid;grid-template-columns:minmax(160px,1.1fr) 2fr auto;gap:24px;align-items:baseline;padding:26px 0;border-top:1px solid rgba(236,235,231,.16);transition:padding .3s}
+.met-list li:last-child{border-bottom:1px solid rgba(236,235,231,.16)}
+.met-list h3{font-family:var(--f-display);font-weight:700;font-stretch:125%;font-size:clamp(26px,3.4vw,44px);line-height:1;margin:0;letter-spacing:-.01em}
+.met-list p{margin:0;color:var(--piedra)}
+.met-list .label{color:var(--piedra)}
+@media (hover:hover){.met-list li:hover{padding-left:16px}.met-list li:hover h3{color:var(--luz)}}
+.origen{margin-top:48px;display:flex;gap:20px;align-items:flex-start;max-width:720px;color:var(--piedra)}
+.origen .mark{color:var(--hueso);margin-top:4px}
+@media (max-width:860px){.metodos .intro{grid-template-columns:1fr}.met-list li{grid-template-columns:1fr;gap:8px}}
+
+/* Experiencias */
+.exp .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.exp img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.exp p{max-width:52ch;color:var(--grafito)}
+.exp-items{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0}
+.exp-items div{border:1px solid rgba(14,14,13,.25);border-radius:10px;padding:20px}
+.exp-items b{display:block;font-family:var(--f-display);font-stretch:110%;font-size:20px;margin-bottom:4px}
+.exp-items span{font-size:14px;color:var(--grafito)}
+@media (max-width:860px){.exp .grid{grid-template-columns:1fr}}
+
+/* Galería */
+.galeria{padding-top:0}
+.gal{columns:3 280px;column-gap:14px}
+.gal img{width:100%;margin:0 0 14px;border-radius:4px;break-inside:avoid}
+
+/* Visítanos */
+.visita{background:var(--tinta);color:var(--hueso)}
+.visita .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,80px)}
+.datos{min-width:0}
+.datos dl{margin:32px 0 0;display:grid;grid-template-columns:minmax(90px,120px) minmax(0,1fr);row-gap:0}
+.datos dd{overflow-wrap:anywhere}
+.datos dt,.datos dd{padding:16px 0;border-top:1px solid rgba(236,235,231,.16);margin:0}
+.datos dt{color:var(--piedra)}
+.datos dd a{text-decoration-color:rgba(236,235,231,.35);text-underline-offset:4px}
+.aviso{margin-top:28px;padding:18px 20px;border:1px solid rgba(255,243,214,.35);border-radius:10px;color:var(--luz);font-size:15px}
+.mapa{border-radius:6px;overflow:hidden;min-height:420px;background:var(--carbon)}
+.mapa iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+@media (max-width:860px){.visita .grid{grid-template-columns:1fr}}
+
+footer{background:var(--tinta);color:var(--piedra);padding:40px 0;border-top:1px solid rgba(236,235,231,.12);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .brand{color:var(--hueso)}
+
+/* revelado al hacer scroll */
+.rev{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rev.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rev{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     CONFIGURACIÓN — lo único que hay que tocar en el día a día
+     ========================================================= -->
+<script>
+const SOMOS = {
+  // Fecha y hora de reapertura (hora de Bolivia). null = "Fecha por anunciar".
+  // Ejemplo: "2027-03-15T08:00:00-04:00"
+  reapertura: null,
+
+  // Pase de reapertura
+  pase: {
+    cupos: 100,                 // primeros N en pedirlo
+    descuento: "",              // ej. "20 %". Vacío = "un descuento"
+  },
+
+  // Mostrar u ocultar la sección de cursos y catas
+  experiencias: true,
+
+  whatsapp: "59177131579",
+};
+// Vista previa: añade ?demo a la URL para ver el contador con una fecha de prueba (+40 días)
+//               y ?demo=abierto para ver cómo queda tras la reapertura.
+(function(){
+  const q = new URLSearchParams(location.search);
+  if (q.has('demo')) {
+    SOMOS.reapertura = q.get('demo') === 'abierto'
+      ? new Date(Date.now() - 864e5).toISOString()
+      : new Date(Date.now() + 40*864e5 + 7*36e5).toISOString();
+  }
+})();
+</script>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>SOMOS</a>
+    <ul>
+      <li><a href="#somos">Somos</a></li>
+      <li><a href="#carta">Carta</a></li>
+      <li><a href="#metodos">Métodos</a></li>
+      <li><a href="#experiencias" data-exp>Experiencias</a></li>
+      <li><a href="#visitanos">Visítanos</a></li>
+    </ul>
+    <span class="status label" id="estado"><i></i><span>Cerrado por remodelación</span></span>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO: el letrero se apaga -->
+<section class="hero" aria-labelledby="hero-title">
+  <p class="sign" aria-label="SOMOS" id="sign"><span>S</span><span>O</span><span>M</span><span>O</span><span>S</span></p>
+  <div class="sign-sub label" aria-hidden="true"><span>Specialty coffee</span><span>Sucre · Bolivia</span></div>
+
+  <div class="hero-copy">
+    <h1 id="hero-title">Apagamos el letrero.<br>Gracias por estos cinco años.</h1>
+    <p id="hero-p">Cerramos para transformar SOMOS de punta a punta. Cuando se vuelva a encender, te queremos aquí.</p>
+  </div>
+
+  <div id="cuenta" aria-live="off"></div>
+
+  <div class="ctas">
+    <a class="btn btn-luz" href="#pase">Quiero mi pase de reapertura</a>
+    <a class="btn btn-linea" href="https://www.instagram.com/somos_specialty_coffee/" target="_blank" rel="noopener">Seguir en Instagram</a>
+  </div>
+</section>
+
+<!-- PASE DE REAPERTURA -->
+<section class="pase" id="pase" aria-labelledby="pase-title">
+  <div class="wrap grid">
+    <div class="rev">
+      <p class="label" style="color:var(--piedra)">Para los que vuelvan primero</p>
+      <h2 id="pase-title">Los primeros <span data-cupos>100</span> tienen premio.</h2>
+      <p>Pide tu pase de reapertura por WhatsApp. Los primeros <span data-cupos>100</span> en pedirlo tienen <span data-desc>un descuento</span> el día que volvamos a abrir. Te confirmamos tu lugar por el mismo chat.</p>
+      <div class="ctas" style="justify-content:flex-start">
+        <a class="btn btn-luz" id="btn-pase" target="_blank" rel="noopener" href="#">Pedir mi pase por WhatsApp</a>
+      </div>
+      <p class="fine">Un pase por persona. Válido el día de la reapertura.</p>
+    </div>
+    <div class="ticket rev" aria-hidden="true">
+      <div>
+        <p class="label" style="margin:0 0 10px;color:var(--grafito)">Pase de reapertura</p>
+        <div class="t-title">SOMOS<br>VUELVE</div>
+      </div>
+      <div class="t-big"></div>
+      <div class="t-foot">
+        <div><span class="label" style="color:var(--grafito)">Cupos</span><strong data-cupos>100</strong></div>
+        <div><span class="label" style="color:var(--grafito)">Fecha</span><strong id="t-fecha">Por anunciar</strong></div>
+        <div><span class="label" style="color:var(--grafito)">Lugar</span><strong>Sucre</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOMOS -->
+<section id="somos" aria-labelledby="somos-title">
+  <div class="wrap">
+    <div class="sec-head label"><span>Quiénes somos</span></div>
+    <h2 class="somos-line" id="somos-title">Somos <span class="palabra" id="palabra">todos</span></h2>
+    <div class="historia">
+      <figure class="rev">
+        <img src="assets/instagram/post-5.jpg" alt="Lámpara colgante encendida y, al fondo, letreros con las frases Somos arte, Somos tiempo, Somos todos, Somos momentos" loading="lazy">
+        <figcaption class="label">Somos arte · Somos tiempo · Somos todos · Somos momentos</figcaption>
+      </figure>
+      <div class="txt rev">
+        <!-- BORRADOR: validar con Andrés y Ale -->
+        <p class="lead">Todos somos algo. Somos familia, somos amigos, somos los de siempre y los que llegan por primera vez. Por eso nos llamamos así.</p>
+        <p>SOMOS nació hace cinco años en Sucre con una idea sencilla: servir buen café de especialidad y pastelería hecha a mano, en un lugar donde cualquiera se sienta parte.</p>
+        <p>El camino no fue fácil. Hubo momentos difíciles. Seguimos, taza a taza, y hoy SOMOS es una de las cafeterías de especialidad reconocidas de Sudamérica.</p>
+        <p>Ahora toca crecer. Apagamos el letrero para remodelar todo y volver con un SOMOS nuevo, pero con el mismo equipo detrás de la barra.</p>
+        <div class="firmas">
+          <div><b>Andrés y Ale</b><span>Fundadores de SOMOS</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECONOCIMIENTO -->
+<section class="premio" aria-labelledby="premio-title">
+  <div class="wrap grid">
+    <div class="num rev" aria-hidden="true"><sup>#</sup>74</div>
+    <div class="rev">
+      <p class="label" style="color:var(--piedra)">South America's 100 Best Coffee Shops · 2025</p>
+      <h3 id="premio-title">La primera cafetería de Sucre en entrar a la lista de las 100 mejores de Sudamérica.</h3>
+      <p>Puesto 74 entre las cafeterías de especialidad de todo el continente. Un reconocimiento que es de todo el equipo y de cada persona que se sentó en nuestra barra.</p>
+      <ul class="hitos">
+        <li><span class="label">2025</span><span>Puesto #74 · South America's 100 Best Coffee Shops</span></li>
+        <li><span class="label">2026</span><span>Entre las mejores cafeterías de Bolivia</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CARTA -->
+<section id="carta" aria-labelledby="carta-title">
+  <div class="wrap">
+    <div class="sec-head label"><span>La carta</span></div>
+    <h2 id="carta-title" style="margin-bottom:48px">Lo que servimos</h2>
+    <div class="carta-grid rev">
+      <div><h3>Cafés</h3><p>Nuestra base: espresso y bebidas con café de especialidad.</p></div>
+      <div><h3>Bebidas calientes</h3><p>Para las tardes frías de Sucre.</p></div>
+      <div><h3>Bebidas frías</h3><p>Café y más, servidos con hielo.</p></div>
+      <div><h3>Frapeados y frappuccinos</h3><p>Batidos fríos, cremosos y con café.</p></div>
+      <div><h3>Pastelería artesanal</h3><p>Hecha en casa para acompañar la taza.</p></div>
+    </div>
+    <p class="carta-nota">La carta completa, con la nueva temporada, llega con la reapertura.</p>
+  </div>
+</section>
+
+<!-- MÉTODOS -->
+<section class="metodos" id="metodos" aria-labelledby="met-title">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="met-title">Cinco formas de preparar un filtrado</h2>
+      <p>El mismo café cambia según cómo lo preparas. Elige el método y te contamos qué esperar en la taza.</p>
+    </div>
+    <ul class="met-list">
+      <li class="rev"><h3>V60</h3><p>Cono de 60° con flujo rápido. Taza limpia, brillante, que deja ver la acidez y las notas del café.</p><span class="label">Filtrado</span></li>
+      <li class="rev"><h3>Origami</h3><p>Gotero de cerámica plegada. Versátil y equilibrado entre dulzor y claridad.</p><span class="label">Filtrado</span></li>
+      <li class="rev"><h3>Chemex</h3><p>Filtro grueso que deja una taza muy limpia y de cuerpo ligero. Ideal para compartir.</p><span class="label">Filtrado</span></li>
+      <li class="rev"><h3>UFO</h3><p>Gotero de cerámica de flujo rápido. Resalta la claridad y el dulzor del grano.</p><span class="label">Filtrado</span></li>
+      <li class="rev"><h3>Aeropress</h3><p>Inmersión y presión. Más cuerpo e intensidad en poco tiempo.</p><span class="label">Inmersión</span></li>
+    </ul>
+    <div class="origen rev">
+      <span class="mark" aria-hidden="true"></span>
+      <p style="margin:0"><b style="color:var(--hueso)">El café va rotando.</b> No trabajamos con un único origen: vamos cambiando entre tostadores de especialidad, así que cada visita puede tener un café distinto en la barra.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCIAS -->
+<section class="exp" id="experiencias" aria-labelledby="exp-title">
+  <div class="wrap grid">
+    <img class="rev" src="assets/instagram/post-8.jpg" alt="Cafetera de vidrio con gotero de filtrado sobre una mesa al atardecer" loading="lazy">
+    <div class="rev">
+      <div class="sec-head label"><span>Experiencias</span></div>
+      <h2 id="exp-title">Aprende del otro lado de la barra</h2>
+      <p>Hacemos cursos de barismo y catas guiadas con Chazo, barista de Sucre. Los grupos son pequeños y la práctica es en nuestra barra.</p>
+      <div class="exp-items">
+        <div><b>Barismo</b><span>Espresso, molienda, leche y métodos de filtrado.</span></div>
+        <div><b>Cata</b><span>Aprende a reconocer aromas, acidez y cuerpo.</span></div>
+      </div>
+      <a class="btn btn-tinta" href="https://www.instagram.com/somos_specialty_coffee/" target="_blank" rel="noopener">Ver próximas fechas en Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="galeria" aria-label="Galería">
+  <div class="wrap">
+    <div class="sec-head label"><span>Así se ve SOMOS</span></div>
+    <div class="gal">
+      <img class="rev" src="assets/instagram/pastry-feature.jpg" alt="Rollos de hojaldre con frutos rojos y glaseado" loading="lazy">
+      <img class="rev" src="assets/instagram/post-3.jpg" alt="Barra de métodos con bolsas de café de especialidad" loading="lazy">
+      <img class="rev" src="assets/instagram/post-10.jpg" alt="Fachada de SOMOS con el distintivo número 74 de las 100 mejores cafeterías" loading="lazy">
+      <img class="rev" src="assets/instagram/post-11.jpg" alt="Dos cafés con arte latte, un sándwich y una torta con frutillas" loading="lazy">
+      <img class="rev" src="assets/instagram/post-6.jpg" alt="Cuadro de colores colgado en una pared oscura de la cafetería" loading="lazy">
+      <img class="rev" src="assets/instagram/post-4.jpg" alt="Bandeja de rollos con frutos rojos y glaseado" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- VISÍTANOS -->
+<section class="visita" id="visitanos" aria-labelledby="vis-title">
+  <div class="wrap grid">
+    <div class="datos">
+      <div class="sec-head label" style="color:var(--piedra)"><span>Visítanos</span></div>
+      <h2 id="vis-title">Km 7 #73,<br>Local del Obelisco</h2>
+      <div class="aviso" id="aviso">El local está cerrado por remodelación. Anunciaremos la fecha y el nuevo horario por Instagram.</div>
+      <dl>
+        <dt class="label">Ciudad</dt><dd>Sucre, Chuquisaca, Bolivia</dd>
+        <dt class="label">WhatsApp</dt><dd><a href="https://wa.me/59177131579" target="_blank" rel="noopener">+591 771 31579</a></dd>
+        <dt class="label">Email</dt><dd><a href="mailto:somos.pasteleriacafeteria@gmail.com">somos.pasteleriacafeteria@gmail.com</a></dd>
+        <dt class="label">Redes</dt><dd><a href="https://www.instagram.com/somos_specialty_coffee/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/p/Somos-Pasteler%C3%ADa-y-Cafeter%C3%ADa-100090175716587/" target="_blank" rel="noopener">Facebook</a></dd>
+        <dt class="label">Cómo llegar</dt><dd><a href="https://maps.app.goo.gl/qDNyY3dWYanv8FPJ6" target="_blank" rel="noopener">Abrir en Google Maps</a></dd>
+      </dl>
+    </div>
+    <div class="mapa">
+      <iframe title="Mapa de SOMOS Specialty Coffee en Sucre" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=-19.043792,-65.262736&output=embed&hl=es&z=16"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>SOMOS</a>
+    <span>SOMOS Specialty Coffee · Sucre, Bolivia</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fecha = SOMOS.reapertura ? new Date(SOMOS.reapertura) : null;
+  const abierto = fecha && fecha <= new Date();
+  document.body.classList.toggle('abierto', !!abierto);
+
+  /* ---- Pase ---- */
+  document.querySelectorAll('[data-cupos]').forEach(e => e.textContent = SOMOS.pase.cupos);
+  if (SOMOS.pase.descuento) document.querySelectorAll('[data-desc]').forEach(e => e.textContent = SOMOS.pase.descuento + ' de descuento');
+  const msg = 'Hola SOMOS, quiero mi pase de reapertura.';
+  document.getElementById('btn-pase').href = 'https://wa.me/' + SOMOS.whatsapp + '?text=' + encodeURIComponent(msg);
+  if (fecha) document.getElementById('t-fecha').textContent =
+    fecha.toLocaleDateString('es-BO', {day:'2-digit', month:'2-digit', year:'2-digit'});
+
+  /* ---- Experiencias on/off ---- */
+  if (!SOMOS.experiencias) {
+    document.getElementById('experiencias').remove();
+    document.querySelector('[data-exp]').parentElement.remove();
+  }
+
+  /* ---- Letrero ---- */
+  const letras = [...document.querySelectorAll('#sign span')];
+  const hero = document.querySelector('.hero');
+  const setHalo = v => hero.style.setProperty('--halo', v);
+
+  if (abierto) {
+    // reabierto: el letrero queda encendido
+    letras.forEach(l => l.classList.add('on')); setHalo(.12);
+    document.getElementById('hero-title').innerHTML = 'Volvimos a encender<br>el letrero.';
+    document.getElementById('hero-p').textContent = 'SOMOS está abierto otra vez. Te esperamos en la barra.';
+    document.querySelector('#estado span').textContent = 'Abierto';
+    document.getElementById('aviso').textContent = 'Ya estamos abiertos. Revisa el horario en Instagram.';
+    document.querySelector('.ctas .btn-luz').textContent = 'Cómo llegar';
+    document.querySelector('.ctas .btn-luz').href = '#visitanos';
+    document.getElementById('pase').remove();
+  } else if (reduce) {
+    setHalo(0);
+  } else {
+    // encendido -> parpadeo -> se apaga letra por letra
+    letras.forEach(l => l.classList.add('on')); setHalo(.14);
+    const apagar = (l, t) => {
+      const seq = [0,90,160,240,300,520];       // parpadeo antes de apagarse
+      seq.forEach((d,i) => setTimeout(() => l.classList.toggle('on', i % 2 === 1 && i < seq.length-1), t + d));
+    };
+    const orden = [4,0,2,1,3];
+    orden.forEach((idx, n) => apagar(letras[idx], 1400 + n * 650));
+    setTimeout(() => setHalo(.06), 1400 + 2*650);
+    setTimeout(() => setHalo(0), 1400 + 5*650);
+    // al tocar una letra, se enciende un instante
+    letras.forEach(l => l.addEventListener('pointerenter', () => {
+      if (document.body.classList.contains('abierto')) return;
+      l.classList.add('on'); setTimeout(() => l.classList.remove('on'), 380);
+    }));
+  }
+
+  /* ---- Cuenta regresiva ---- */
+  const box = document.getElementById('cuenta');
+  if (abierto) {
+    box.remove();
+  } else if (!fecha) {
+    box.className = 'count-tba';
+    box.innerHTML = '<b>Fecha por anunciar</b><small>Síguenos en Instagram: ahí avisamos primero.</small>';
+  } else {
+    box.className = 'count';
+    box.setAttribute('role','timer');
+    box.setAttribute('aria-label','Tiempo para la reapertura');
+    const u = [['d','Días'],['h','Horas'],['m','Min'],['s','Seg']];
+    box.innerHTML = u.map(([k,t]) => `<div><b data-u="${k}">00</b><small>${t}</small></div>`).join('');
+    const pad = n => String(n).padStart(2,'0');
+    const tick = () => {
+      let ms = Math.max(0, fecha - new Date());
+      if (ms === 0) { location.reload(); return; }
+      const v = { d: Math.floor(ms/864e5), h: Math.floor(ms/36e5)%24, m: Math.floor(ms/6e4)%60, s: Math.floor(ms/1e3)%60 };
+      for (const k in v) box.querySelector(`[data-u="${k}"]`).textContent = pad(v[k]);
+    };
+    tick(); setInterval(tick, 1000);
+  }
+
+  /* ---- Somos ___ ---- */
+  const palabras = ['todos','familia','amigos','arte','tiempo','momentos','café','Sucre'];
+  const el = document.getElementById('palabra');
+  if (!reduce) {
+    let i = 0;
+    setInterval(() => {
+      el.classList.remove('entra'); el.classList.add('sale');
+      setTimeout(() => {
+        i = (i + 1) % palabras.length;
+        el.textContent = palabras[i];
+        el.classList.remove('sale'); void el.offsetWidth; el.classList.add('entra');
+      }, 340);
+    }, 2200);
+  }
+
+  /* ---- Revelado al hacer scroll ---- */
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: .12 });
+    document.querySelectorAll('.rev').forEach(e => io.observe(e));
+  } else {
+    document.querySelectorAll('.rev').forEach(e => e.classList.add('in'));
+  }
+})();
+</script>
+</body>
+</html>
