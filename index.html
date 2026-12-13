@@ -47,7 +47,7 @@ const WEB_COMPLETA = "propuesta-completa.html";
   --resplandor:225,235,255;         /* tono del brillo (RGB): blanco frío */
   --texto:#9a9a9a;                  /* etiquetas */
   --fundido:2.8s;                   /* lo que tarda en apagarse cada letra */
-  --oro:#d9b46a;                    /* dorado de la frase */
+  --oro:#d9b46a;                    /* dorado del lema */
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -94,17 +94,14 @@ body{background:var(--noche);color:var(--luz);overflow:hidden;-webkit-font-smoot
 .mensaje{margin:0;font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:300;font-size:clamp(14px,1.6vw,18px);
   letter-spacing:.6em;text-transform:uppercase;color:var(--texto);padding-left:.6em /* compensa el espaciado */}
 
-/* ---------- FRASE DORADA (aparece en la oscuridad) ---------- */
-.frase{position:absolute;left:0;right:0;top:50%;margin:0;padding:0 24px;text-align:center;pointer-events:none;
+/* ---------- LEMA DORADO (siempre debajo de SOMOS) ---------- */
+.lema{margin:calc(-1 * clamp(12px,2.6vh,30px)) 0 0;padding:.05em 0 .22em;text-align:center;
   font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:300;
-  font-size:clamp(48px,8vw,116px);line-height:1.15;letter-spacing:.14em;
+  font-size:clamp(28px,3.6vw,48px);line-height:1.1;letter-spacing:.06em;
   background:linear-gradient(100deg,#9c7838 0%,var(--oro) 30%,#f6e3b4 50%,var(--oro) 70%,#9c7838 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:blur(10px) drop-shadow(0 0 18px rgba(217,180,106,.35));
-  opacity:0;transform:translateY(-50%);
-  transition:opacity 2.6s ease-in-out,filter 2.6s ease-in-out,letter-spacing 6s cubic-bezier(.2,.7,.2,1)}
-.frase span{display:block;padding:.06em 0 .22em} /* espacio para que no se corte la g */
-.frase.visible{opacity:1;letter-spacing:.04em;filter:blur(0) drop-shadow(0 0 18px rgba(217,180,106,.35))}
+  filter:drop-shadow(0 0 14px rgba(217,180,106,.3))}
+.lema .guion{padding:0 .35em}
 
 /* ---------- ESTADO FINAL (cuando termina la cuenta) ---------- */
 /* destello: todo se ilumina de golpe */
@@ -145,8 +142,8 @@ body{background:var(--noche);color:var(--luz);overflow:hidden;-webkit-font-smoot
   <h1 class="sign" aria-label="SOMOS">
     <span class="luz on seco" data-l="S" aria-hidden="true">S</span><span class="luz on seco" data-l="O" aria-hidden="true">O</span><span class="luz on seco" data-l="M" aria-hidden="true">M</span><span class="luz on seco" data-l="O" aria-hidden="true">O</span><span class="luz on seco" data-l="S" aria-hidden="true">S</span>
   </h1>
+  <p class="lema">Sonríe<span class="guion">–</span>agradece</p>
   <div class="bajo" id="bajo"></div>
-  <p class="frase" id="frase"><span>Sonríe</span> <span>y</span> <span>agradece</span></p>
 </main>
 
 <nav class="demo" id="demo" aria-label="Vista previa" hidden>
@@ -181,7 +178,6 @@ body{background:var(--noche);color:var(--luz);overflow:hidden;-webkit-font-smoot
   const logo = document.querySelector('.mark');
   const todas = [...letras, logo];
   const halo = document.getElementById('halo');
-  const frase = document.getElementById('frase');
   const espera = ms => new Promise(r => setTimeout(r, ms));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let abierto = false;
@@ -203,9 +199,7 @@ body{background:var(--noche);color:var(--luz);overflow:hidden;-webkit-font-smoot
     entreLetras: 3000, // desde que una letra empieza a apagarse hasta que titila la siguiente
     antesDeBorrar: 1500,     // con las luces apagadas, cuánto se ven los contornos antes de desvanecerse
     entreBorrados: 450,      // entre que se borra un contorno y el siguiente
-    antesDeFrase: 1200,      // negro total antes de la frase dorada
-    frase: 6000,             // la frase aparece (2,6 s) y se queda visible
-    despuesDeFrase: 3200,    // se desvanece y queda negro antes de que vuelva el logo
+    oscuridad: 7000,         // sin contornos: solo queda el lema dorado, antes de que vuelva el logo
     entreApariciones: 900,   // entre que reaparece un contorno y el siguiente
     antesDeEncender: 2200,   // con los contornos de vuelta, antes de encenderse
     arranque: [[true,80],[false,160],[true,60],[false,420],[true,120],[false,90],[true,0]], // al volver a encender
@@ -218,7 +212,6 @@ body{background:var(--noche);color:var(--luz);overflow:hidden;-webkit-font-smoot
   async function abrir(conAnimacion){
     abierto = true;
     bajo.classList.remove('visible');
-    frase.classList.remove('visible');
     todas.forEach(l => l.classList.remove('oculto'));
     if (conAnimacion && !reduce) {
       // 1. se ilumina todo de golpe
@@ -286,11 +279,7 @@ body{background:var(--noche);color:var(--luz);overflow:hidden;-webkit-font-smoot
       }
       if (await pausa(T.antesDeBorrar)) return;
       for (const l of [...letras, logo]) { l.classList.add('oculto'); if (await pausa(T.entreBorrados)) return; }
-      if (await pausa(T.antesDeFrase)) return;
-      frase.classList.add('visible');
-      if (await pausa(T.frase)) return;
-      frase.classList.remove('visible');
-      if (await pausa(T.despuesDeFrase)) return;
+      if (await pausa(T.oscuridad)) return;
       for (const l of [logo, ...letras]) { l.classList.remove('oculto'); if (await pausa(T.entreApariciones)) return; }
       if (await pausa(T.antesDeEncender)) return;
       await parpadeo(todas, T.arranque); if (abierto) return;
