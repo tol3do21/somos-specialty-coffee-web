@@ -24,7 +24,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800&family=Cormorant+Garamond:ital,wght@1,300;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Cormorant+Garamond:ital,wght@1,300;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
 
 <script>
 /* ================= CONFIGURACIÓN =================
@@ -35,6 +35,8 @@
                "" = no se muestra nada.                                        */
 const REAPERTURA = null;
 const MENSAJE    = "";
+/* WEB_COMPLETA: a dónde lleva el botón "Ver la página web" cuando termina la cuenta. */
+const WEB_COMPLETA = "propuesta-completa.html";
 </script>
 
 <style>
@@ -105,15 +107,21 @@ body{background:var(--noche);color:var(--luz);overflow:hidden;-webkit-font-smoot
 .frase.visible{opacity:1;letter-spacing:.04em;filter:blur(0) drop-shadow(0 0 18px rgba(217,180,106,.35))}
 
 /* ---------- ESTADO FINAL (cuando termina la cuenta) ---------- */
-.final{text-align:center}
-.final-frase{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:300;
-  font-size:clamp(30px,4vw,52px);line-height:1.2;padding:.05em 0 .2em;
-  background:linear-gradient(100deg,#9c7838 0%,var(--oro) 30%,#f6e3b4 50%,var(--oro) 70%,#9c7838 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 18px rgba(217,180,106,.35))}
-.final-links{margin:18px 0 0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase}
-.final-links a{color:var(--texto);text-decoration:none;padding:6px 4px}
-.final-links a:hover,.final-links a:focus-visible{color:var(--luz)}
+/* destello: todo se ilumina de golpe */
+.halo.destello{transition:none!important;opacity:1!important;
+  background:radial-gradient(ellipse 75% 60% at 50% 48%, rgba(var(--resplandor),.42), transparent 72%)}
+.final{text-align:center;display:flex;flex-direction:column;align-items:center}
+.final h2{margin:0;font-family:"Archivo",system-ui,sans-serif;font-weight:500;font-stretch:112%;
+  font-size:clamp(24px,3.2vw,38px);line-height:1.1;letter-spacing:.01em;color:var(--luz)}
+.final .dir{margin:10px 0 0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--texto)}
+.final .dir{padding:0 8px}
+@media (max-width:480px){.final .dir{font-size:10.5px;letter-spacing:.06em}}
+.acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.acciones a{font-family:"Archivo",system-ui,sans-serif;font-weight:500;font-size:15px;text-decoration:none;color:var(--luz);
+  padding:12px 20px;border-radius:99px;border:1px solid rgba(255,255,255,.35);transition:background .2s,color .2s,border-color .2s}
+.acciones a:hover,.acciones a:focus-visible{border-color:var(--luz);background:rgba(255,255,255,.08)}
+.acciones a.principal{background:var(--luz);color:var(--noche);border-color:var(--luz)}
+.acciones a.principal:hover,.acciones a.principal:focus-visible{background:transparent;color:var(--luz)}
 
 /* ---------- BOTONES DE VISTA PREVIA (no salen en somoscoffe.com) ---------- */
 .demo{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10;display:flex;gap:6px;padding:6px;
@@ -201,6 +209,7 @@ body{background:var(--noche);color:var(--luz);overflow:hidden;-webkit-font-smoot
     entreApariciones: 900,   // entre que reaparece un contorno y el siguiente
     antesDeEncender: 2200,   // con los contornos de vuelta, antes de encenderse
     arranque: [[true,80],[false,160],[true,60],[false,420],[true,120],[false,90],[true,0]], // al volver a encender
+    fundidoFinal: 4200,      // al terminar la cuenta: lo que dura el apagón antes de reencenderse
     // al terminar la cuenta: parpadeo largo y queda encendido para siempre
     gran: [[false,300],[true,90],[false,200],[true,60],[false,700],[true,120],[false,100],[true,220],[false,80],[true,0]]
   };
@@ -210,20 +219,31 @@ body{background:var(--noche);color:var(--luz);overflow:hidden;-webkit-font-smoot
     abierto = true;
     bajo.classList.remove('visible');
     frase.classList.remove('visible');
+    todas.forEach(l => l.classList.remove('oculto'));
     if (conAnimacion && !reduce) {
-      set(todas, false, true);
-      await espera(400);
-      todas.forEach(l => l.classList.remove('oculto'));
-      await espera(1600);
+      // 1. se ilumina todo de golpe
+      set(todas, true, true);
+      halo.classList.add('destello');
+      await espera(1400);
+      // 2. se apaga todo despacio
+      halo.classList.remove('destello');
+      set(todas, false, false);
+      await espera(T.fundidoFinal);
+      // 3. vuelve a encenderse con un parpadeo largo y ya no se apaga
       for (const [on, ms] of T.gran) { set(todas, on, true); await espera(ms); }
-    } else {
-      todas.forEach(l => l.classList.remove('oculto'));
     }
     set(todas, true, true);
-    bajo.innerHTML = '<div class="final"><p class="final-frase">Sonríe y agradece</p>' +
-      '<p class="final-links"><a href="https://maps.app.goo.gl/qDNyY3dWYanv8FPJ6" target="_blank" rel="noopener">Cómo llegar</a> · ' +
-      '<a href="https://www.instagram.com/somos_specialty_coffee/" target="_blank" rel="noopener">Instagram</a></p></div>';
-    await espera(conAnimacion ? 900 : 0);
+    bajo.innerHTML =
+      '<div class="final">' +
+        '<h2>Ven a visitarnos</h2>' +
+        '<p class="dir">Km 7 #73, Local del Obelisco · Sucre</p>' +
+        '<div class="acciones">' +
+          '<a href="https://maps.app.goo.gl/qDNyY3dWYanv8FPJ6" target="_blank" rel="noopener">Cómo llegar</a>' +
+          '<a href="https://www.instagram.com/somos_specialty_coffee/" target="_blank" rel="noopener">Instagram</a>' +
+          '<a class="principal" href="' + WEB_COMPLETA + '">Ver la página web</a>' +
+        '</div>' +
+      '</div>';
+    await espera(conAnimacion ? 1000 : 0);
     bajo.classList.add('visible');
   }
 
