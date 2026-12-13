@@ -46,7 +46,7 @@ const WEB_COMPLETA = "propuesta-completa.html";
   --luz:#ffffff;                    /* color de la luz */
   --resplandor:225,235,255;         /* tono del brillo (RGB): blanco frío */
   --texto:#9a9a9a;                  /* etiquetas */
-  --fundido:2.8s;                   /* lo que tarda en apagarse cada letra */
+  --fundido:1.6s;                   /* lo que tarda en apagarse cada letra */
   --oro:#d9b46a;                    /* dorado del lema */
 }
 *{box-sizing:border-box}
@@ -66,7 +66,7 @@ body{background:var(--noche);color:var(--luz);overflow:hidden;-webkit-font-smoot
 .luz.on::after{opacity:1}
 .luz.seco::after{transition:none}
 /* .oculto = ni siquiera se ve el contorno: se desvanece y vuelve desenfocándose/enfocándose */
-.luz{transition:opacity 2.6s ease-in-out,filter 2.6s ease-in-out}
+.luz{transition:opacity 1.8s ease-in-out,filter 1.8s ease-in-out}
 .luz.oculto{opacity:0;filter:blur(8px)}
 
 /* ---------- LOGO ---------- */
@@ -193,15 +193,15 @@ body{background:var(--noche);color:var(--luz);overflow:hidden;-webkit-font-smoot
 
   /* TIEMPOS (ms) — ajustar aquí el ritmo */
   const T = {
-    encendido: 5000,   // tiempo con todo encendido antes de que empiece a titilar la primera letra
+    encendido: 3500,   // tiempo con todo encendido antes de que empiece a titilar la primera letra
     // titileo de cada letra antes de fundirse: [encendida?, ms]
     titileo: [[false,70],[true,110],[false,60],[true,380],[false,90],[true,160],[false,50],[true,260]],
-    entreLetras: 3000, // desde que una letra empieza a apagarse hasta que titila la siguiente
-    antesDeBorrar: 1500,     // con las luces apagadas, cuánto se ven los contornos antes de desvanecerse
-    entreBorrados: 450,      // entre que se borra un contorno y el siguiente
-    oscuridad: 7000,         // sin contornos: solo queda el lema dorado, antes de que vuelva el logo
-    entreApariciones: 900,   // entre que reaparece un contorno y el siguiente
-    antesDeEncender: 2200,   // con los contornos de vuelta, antes de encenderse
+    entreLetras: 1400, // desde que una letra empieza a apagarse hasta que titila la siguiente
+    antesDeBorrar: 900,     // con las luces apagadas, cuánto se ven los contornos antes de desvanecerse
+    entreBorrados: 280,      // entre que se borra un contorno y el siguiente
+    oscuridad: 4000,         // sin contornos: solo queda el lema dorado, antes de que vuelva el logo
+    entreApariciones: 550,   // entre que reaparece un contorno y el siguiente
+    antesDeEncender: 1400,   // con los contornos de vuelta, antes de encenderse
     arranque: [[true,80],[false,160],[true,60],[false,420],[true,120],[false,90],[true,0]], // al volver a encender
     fundidoFinal: 4200,      // al terminar la cuenta: lo que dura el apagón antes de reencenderse
     // al terminar la cuenta: parpadeo largo y queda encendido para siempre
