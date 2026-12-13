@@ -7,12 +7,13 @@ Datos que no cambian, extraídos de la web anterior. Base para el rediseño desd
 - **Rubro:** Café de especialidad + pastelería artesanal
 - **Logo:** círculo partido (mitad blanca / mitad negra) sobre fondo negro → `favicon.svg`, `assets/favicon.jpg`
 - **Reconocimiento:** Puesto #74 — Las 100 Mejores Cafeterías de Sudamérica 2025 (The World's 100 Best Coffee Shops)
-  - Primera cafetería de Sucre en entrar a esa lista. (El puesto #74 de 2026 fue de Coffee Bike, otra cafetería, no confundir.)
+  - Primera cafetería de Sucre en entrar a esa lista (no destacarlo en la web: tono humilde). (El puesto #74 de 2026 fue de Coffee Bike, otra cafetería, no confundir.)
   - 2026: entre las mejores cafeterías de Bolivia (falta el enlace a la fuente)
   - El enlace anterior al premio da error 404; falta el enlace correcto.
 
 ## Personas
 - **Fundadores:** Andrés y Ale (5 años en el rubro)
+- **Comunidad:** a sus clientes y comunidad los llaman "la tribu"
 - **Chazo:** barista de Sucre; da los cursos de barismo y las catas
 
 ## Frases de la casa (letreros del local)
