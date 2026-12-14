@@ -110,9 +110,22 @@ a{color:inherit}
   color:var(--luz);-webkit-text-stroke-color:var(--luz);
   text-shadow:0 0 6px rgba(255,243,214,.9),0 0 28px rgba(255,220,150,.55),0 0 80px rgba(255,200,120,.35)}
 .sign-sub{display:flex;justify-content:space-between;width:100%;max-width:min(980px,92vw);margin:22px auto 0;color:var(--piedra)}
-.hero-copy{text-align:center;max-width:640px;margin:56px auto 0;padding:0 var(--pad)}
-.hero-copy h1{font-family:var(--f-display);font-weight:500;font-stretch:100%;font-size:clamp(28px,3.6vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}
-.hero-copy p{margin:0;color:var(--piedra)}
+.hero-copy{text-align:center;max-width:640px;margin:40px auto 0;padding:0 var(--pad)}
+.hero-copy h1{font-family:var(--f-display);font-weight:500;font-stretch:100%;font-size:clamp(20px,2.2vw,26px);line-height:1.3;letter-spacing:-.01em;margin:0;color:var(--piedra)}
+
+/* Sellos de premios */
+.sellos{list-style:none;display:flex;justify-content:center;align-items:flex-start;gap:clamp(28px,7vw,96px);margin:clamp(40px,6vh,64px) auto 0;padding:0 var(--pad)}
+.sello{display:flex;flex-direction:column;align-items:center;text-align:center;width:clamp(140px,18vw,210px)}
+.sello .disco{width:clamp(96px,10vw,128px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  box-shadow:0 0 0 1px rgba(217,180,106,.35),0 0 40px rgba(217,180,106,.12)}
+.sello img{width:100%;height:100%;border-radius:50%;display:block}
+.sello .disco.texto{border:1px solid rgba(217,180,106,.55);box-shadow:0 0 40px rgba(217,180,106,.12);color:#d9b46a;font-family:var(--f-display);font-stretch:125%;font-weight:700;line-height:1.05;letter-spacing:.06em;font-size:clamp(12px,1.2vw,15px);text-transform:uppercase}
+.sello .disco.texto small{display:block;font-family:var(--f-mono);font-weight:400;font-stretch:100%;font-size:.72em;letter-spacing:.18em;margin-top:6px;color:var(--piedra)}
+.sello .año{margin-top:16px;color:#d9b46a;white-space:nowrap;font-size:11px}
+.sello .que{margin-top:6px;font-size:14px;line-height:1.35;color:var(--hueso)}
+.sello .que b{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:1.25em}
+.sellos .sep{align-self:center;width:1px;height:72px;background:linear-gradient(transparent,rgba(217,180,106,.45),transparent)}
+@media (max-width:600px){.sellos{gap:18px}.sellos .sep{height:56px}}
 
 .count{display:flex;justify-content:center;gap:clamp(18px,4vw,48px);margin:44px 0 0;font-family:var(--f-mono)}
 .count div{text-align:center}
@@ -260,9 +273,23 @@ const SOMOS = { experiencias: true };
   <p class="sign" aria-label="SOMOS"><span class="on">S</span><span class="on">O</span><span class="on">M</span><span class="on">O</span><span class="on">S</span></p>
   <div class="sign-sub label" aria-hidden="true"><span>Specialty coffee</span><span>Sucre · Bolivia</span></div>
 
+  <ul class="sellos" aria-label="Reconocimientos">
+    <li class="sello">
+      <div class="disco"><img src="assets/premios/tw100bcs.png" width="128" height="128" alt="Logo de The World's 100 Best Coffee Shops"></div>
+      <span class="label año">Sudamérica · 2025</span>
+      <span class="que"><b>Puesto 74</b><br>100 Best Coffee Shops</span>
+    </li>
+    <li class="sep" aria-hidden="true"></li>
+    <li class="sello">
+      <!-- PENDIENTE: cambiar este sello de texto por el logo oficial del premio de Bolivia 2026 cuando lo tengamos -->
+      <div class="disco texto" aria-hidden="true"><span>Bolivia<small>2026</small></span></div>
+      <span class="label año">Bolivia · 2026</span>
+      <span class="que"><b>Entre las mejores</b><br>cafeterías del país</span>
+    </li>
+  </ul>
+
   <div class="hero-copy">
     <h1 id="hero-title">Café de especialidad y pastelería artesanal en Sucre.</h1>
-    <p>Puesto #74 entre las 100 mejores cafeterías de Sudamérica 2025.</p>
   </div>
 
   <div class="ctas">
