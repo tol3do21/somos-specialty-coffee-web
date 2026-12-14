@@ -119,10 +119,7 @@ a{color:inherit}
 .sello .disco{width:clamp(96px,10vw,128px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
   box-shadow:0 0 0 1px rgba(217,180,106,.35),0 0 40px rgba(217,180,106,.12)}
 .sello img{width:100%;height:100%;border-radius:50%;display:block}
-.sello .disco.texto{border:1px solid rgba(217,180,106,.55);box-shadow:0 0 40px rgba(217,180,106,.12);color:#d9b46a;font-family:var(--f-display);font-stretch:125%;font-weight:700;line-height:1.05;letter-spacing:.06em;font-size:clamp(12px,1.2vw,15px);text-transform:uppercase}
-.sello .disco.texto small{display:block;font-family:var(--f-mono);font-weight:400;font-stretch:100%;font-size:.72em;letter-spacing:.18em;margin-top:6px;color:var(--piedra)}
-.sello .año{margin-top:16px;color:#d9b46a;white-space:nowrap;font-size:11px}
-.sello .que{margin-top:6px;font-size:14px;line-height:1.35;color:var(--hueso)}
+.sello .que{margin-top:16px;font-size:14px;line-height:1.35;color:var(--hueso)}
 .sello .que b{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:1.25em}
 .sellos .sep{align-self:center;width:1px;height:72px;background:linear-gradient(transparent,rgba(217,180,106,.45),transparent)}
 @media (max-width:600px){.sellos{gap:18px}.sellos .sep{height:56px}}
@@ -275,16 +272,13 @@ const SOMOS = { experiencias: true };
 
   <ul class="sellos" aria-label="Reconocimientos">
     <li class="sello">
-      <div class="disco"><img src="assets/premios/tw100bcs.png" width="128" height="128" alt="Logo de The World's 100 Best Coffee Shops"></div>
-      <span class="label año">Sudamérica · 2025</span>
-      <span class="que"><b>Puesto 74</b><br>100 Best Coffee Shops</span>
+      <div class="disco"><img src="assets/premios/sudamerica-2025.png" width="128" height="128" alt="Sello South America's 100 Best Coffee Shops 2025"></div>
+      <span class="que"><b>Puesto 74</b><br>en Sudamérica</span>
     </li>
     <li class="sep" aria-hidden="true"></li>
     <li class="sello">
-      <!-- PENDIENTE: cambiar este sello de texto por el logo oficial del premio de Bolivia 2026 cuando lo tengamos -->
-      <div class="disco texto" aria-hidden="true"><span>Bolivia<small>2026</small></span></div>
-      <span class="label año">Bolivia · 2026</span>
-      <span class="que"><b>Entre las mejores</b><br>cafeterías del país</span>
+      <div class="disco"><img src="assets/premios/bolivia-2026.png" width="128" height="128" alt="Sello The Best Coffee Shops Bolivia 2026"></div>
+      <span class="que"><b>Entre las mejores</b><br>de Bolivia</span>
     </li>
   </ul>
 
