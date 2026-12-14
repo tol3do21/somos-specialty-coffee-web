@@ -171,9 +171,11 @@ h2{font-family:var(--f-display);font-weight:700;font-stretch:110%;font-size:clam
 .premio .label{color:var(--piedra)}
 .premio h3{font-family:var(--f-display);font-stretch:100%;font-weight:400;font-size:clamp(22px,2.4vw,30px);line-height:1.35;letter-spacing:-.01em;margin:28px auto 0;max-width:30ch;color:var(--hueso)}
 .hitos{list-style:none;padding:0;margin:48px auto 0;max-width:560px;text-align:left;border-top:1px solid rgba(236,235,231,.14)}
-.hitos li{display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(236,235,231,.14);color:var(--piedra)}
-.hitos li b{font-weight:500;color:var(--hueso)}
-.hitos .label{padding-top:2px}
+.hitos li{display:grid;grid-template-columns:72px 1fr;gap:22px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(236,235,231,.14);color:var(--piedra)}
+.hitos img{width:72px;height:72px;border-radius:50%;display:block}
+.hitos li b{display:block;font-weight:500;color:var(--hueso);line-height:1.35}
+.hitos .label{display:block;margin-bottom:6px;color:#d9b46a}
+.hitos .det{display:block;margin-top:2px;font-size:15px}
 .premio .gracias{margin:48px 0 0;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:300;
   font-size:clamp(26px,3vw,36px);line-height:1.2;padding:.05em 0 .2em;
   background:linear-gradient(100deg,#9c7838 0%,#d9b46a 30%,#f6e3b4 50%,#d9b46a 70%,#9c7838 100%);
@@ -322,8 +324,14 @@ const SOMOS = { experiencias: true };
     <p class="label">Reconocimientos</p>
     <h3 id="premio-title">Cada reconocimiento es de todo el equipo y de la tribu que se sienta en nuestra barra.</h3>
     <ul class="hitos">
-      <li><span class="label">2025</span><span><b>South America's 100 Best Coffee Shops</b> · puesto 74</span></li>
-      <li><span class="label">2026</span><span><b>Entre las mejores cafeterías de Bolivia</b></span></li>
+      <li>
+        <img src="assets/premios/sudamerica-2025.png" width="72" height="72" alt="" loading="lazy">
+        <span><span class="label">2025 · Sudamérica</span><b>South America's 100 Best Coffee Shops</b><span class="det">Puesto 74</span></span>
+      </li>
+      <li>
+        <img src="assets/premios/bolivia-2026.png" width="72" height="72" alt="" loading="lazy">
+        <span><span class="label">2026 · Bolivia</span><b>The Best Coffee Shops Bolivia</b><span class="det">Entre las mejores cafeterías del país</span></span>
+      </li>
     </ul>
     <p class="gracias">Sonríe y agradece</p>
   </div>
