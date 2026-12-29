@@ -35,6 +35,7 @@
                "" = no se muestra nada.                                        */
 const REAPERTURA = null;
 const MENSAJE    = "Estamos sin servicio por ahora";
+const MENSAJE_EN = "We are temporarily closed";   // el mismo texto en inglés
 /* WEB_COMPLETA: a dónde lleva el botón "Ver la página web" cuando termina la cuenta. */
 const WEB_COMPLETA = "propuesta-completa.html";
 </script>
@@ -121,6 +122,11 @@ body{background:var(--noche);color:var(--luz);overflow:hidden;-webkit-font-smoot
 .acciones a.principal{background:var(--luz);color:var(--noche);border-color:var(--luz)}
 .acciones a.principal:hover,.acciones a.principal:focus-visible{background:transparent;color:var(--luz)}
 
+/* ---------- IDIOMA ---------- */
+.idioma{position:fixed;z-index:10;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));min-height:44px;padding:0 18px;
+  font-family:"Archivo",system-ui,sans-serif;font-weight:500;font-size:14px;color:var(--luz);background:none;border:1px solid rgba(255,255,255,.35);border-radius:99px;cursor:pointer;transition:background .2s,border-color .2s}
+.idioma:hover,.idioma:focus-visible{border-color:var(--luz);background:rgba(255,255,255,.08)}
+
 /* ---------- BOTONES DE VISTA PREVIA (no salen en somoscoffe.com) ---------- */
 .demo{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10;display:flex;gap:6px;padding:6px;
   border:1px solid rgba(255,255,255,.14);border-radius:99px;background:rgba(20,20,20,.8);backdrop-filter:blur(8px)}
@@ -155,13 +161,15 @@ body{background:var(--noche);color:var(--luz);overflow:hidden;-webkit-font-smoot
 </head>
 <body>
 
+<button class="idioma" id="idioma" type="button" lang="en">English</button>
+
 <main class="stage">
   <div class="halo" id="halo" style="opacity:1" aria-hidden="true"></div>
   <div class="mark luz on seco" role="img" aria-label="Logo de SOMOS"></div>
   <h1 class="sign" aria-label="SOMOS">
     <span class="luz on seco" data-l="S" aria-hidden="true">S</span><span class="luz on seco" data-l="O" aria-hidden="true">O</span><span class="luz on seco" data-l="M" aria-hidden="true">M</span><span class="luz on seco" data-l="O" aria-hidden="true">O</span><span class="luz on seco" data-l="S" aria-hidden="true">S</span>
   </h1>
-  <p class="lema" aria-label="Sonríe y agradece">Sonríe<span class="guion" aria-hidden="true">–</span>agradece</p>
+  <p class="lema"><span data-es="Sonríe" data-en="Smile">Sonríe</span><span class="guion" aria-hidden="true">–</span><span data-es="agradece" data-en="be grateful">agradece</span></p>
   <div class="bajo" id="bajo"></div>
 </main>
 
@@ -200,6 +208,24 @@ body{background:var(--noche);color:var(--luz);overflow:hidden;-webkit-font-smoot
   const espera = ms => new Promise(r => setTimeout(r, ms));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let abierto = false;
+
+  /* ---------- Idioma: español por defecto; se recuerda lo que elija cada persona ---------- */
+  const boton = document.getElementById('idioma');
+  let idioma = 'es';
+  try { if (localStorage.getItem('somos_lang') === 'en') idioma = 'en'; } catch (e) {}
+  const t = (es, en) => `<span data-es="${es}" data-en="${en}">${es}</span>`;
+  function traducir(){
+    document.documentElement.lang = idioma;
+    document.querySelectorAll('[data-en]').forEach(e => { e.textContent = e.dataset[idioma]; });
+    boton.textContent = idioma === 'es' ? 'English' : 'Español';
+    boton.lang = idioma === 'es' ? 'en' : 'es';
+  }
+  boton.addEventListener('click', () => {
+    idioma = idioma === 'es' ? 'en' : 'es';
+    try { localStorage.setItem('somos_lang', idioma); } catch (e) {}
+    traducir();
+  });
+  traducir();
 
   const brilloHalo = () => halo.style.opacity = todas.filter(l => l.classList.contains('on')).length / todas.length;
   const set = (luces, on, seco) => {
@@ -247,14 +273,15 @@ body{background:var(--noche);color:var(--luz);overflow:hidden;-webkit-font-smoot
     set(todas, true, true);
     bajo.innerHTML =
       '<div class="final">' +
-        '<h2>Ven a visitarnos, tribu</h2>' +
+        '<h2>' + t('Ven a visitarnos, tribu','Come visit us, tribe') + '</h2>' +
         '<p class="dir">Km 7 #73, Local del Obelisco · Sucre</p>' +
         '<div class="acciones">' +
-          '<a href="https://maps.app.goo.gl/qDNyY3dWYanv8FPJ6" target="_blank" rel="noopener">Cómo llegar</a>' +
+          '<a href="https://maps.app.goo.gl/qDNyY3dWYanv8FPJ6" target="_blank" rel="noopener">' + t('Cómo llegar','Get directions') + '</a>' +
           '<a href="https://www.instagram.com/somos_specialty_coffee/" target="_blank" rel="noopener">Instagram</a>' +
-          '<a class="principal" href="' + WEB_COMPLETA + '">Ver la página web</a>' +
+          '<a class="principal" href="' + WEB_COMPLETA + '">' + t('Ver la página web','See the website') + '</a>' +
         '</div>' +
       '</div>';
+    traducir();
     await espera(conAnimacion ? 1000 : 0);
     bajo.classList.add('visible');
   }
@@ -264,8 +291,9 @@ body{background:var(--noche);color:var(--luz);overflow:hidden;-webkit-font-smoot
 
   if (fecha) {
     bajo.innerHTML = '<div class="count" role="timer" aria-label="Cuenta regresiva">' +
-      [['d','Días'],['h','Horas'],['m','Min'],['s','Seg']].map(([k,t]) => `<div><b data-u="${k}">00</b><small>${t}</small></div>`).join('') +
+      [['d','Días','Days'],['h','Horas','Hours'],['m','Min','Min'],['s','Seg','Sec']].map(([k,es,en]) => `<div><b data-u="${k}">00</b><small>${t(es,en)}</small></div>`).join('') +
       '</div>';
+    traducir();
     const out = {}; bajo.querySelectorAll('[data-u]').forEach(b => out[b.dataset.u] = b);
     const pad = n => String(n).padStart(2,'0');
     const reloj = setInterval(tick, 1000);
@@ -280,8 +308,9 @@ body{background:var(--noche);color:var(--luz);overflow:hidden;-webkit-font-smoot
     tick();
   } else if (MENSAJE) {
     bajo.innerHTML = '<div class="aviso"><p class="mensaje"></p><div class="acciones">' +
-      '<a href="https://www.instagram.com/somos_specialty_coffee/" target="_blank" rel="noopener">Ver Instagram</a></div></div>';
-    bajo.querySelector('.mensaje').textContent = MENSAJE;
+      '<a href="https://www.instagram.com/somos_specialty_coffee/" target="_blank" rel="noopener">' + t('Ver Instagram','See Instagram') + '</a></div></div>';
+    const m = bajo.querySelector('.mensaje'); m.dataset.es = MENSAJE; m.dataset.en = MENSAJE_EN;
+    traducir();
   }
 
   if (reduce) { set(todas, true, true); bajo.classList.add('visible'); return; }
