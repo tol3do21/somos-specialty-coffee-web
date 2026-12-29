@@ -124,6 +124,7 @@ body{background:var(--noche);color:var(--luz);overflow:hidden;-webkit-font-smoot
 /* ---------- BOTONES DE VISTA PREVIA (no salen en somoscoffe.com) ---------- */
 .demo{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10;display:flex;gap:6px;padding:6px;
   border:1px solid rgba(255,255,255,.14);border-radius:99px;background:rgba(20,20,20,.8);backdrop-filter:blur(8px)}
+.demo[hidden]{display:none}
 .demo a{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.06em;color:#bbb;text-decoration:none;
   padding:8px 14px;border-radius:99px;white-space:nowrap}
 .demo a:hover{color:#fff}
@@ -172,11 +173,11 @@ body{background:var(--noche);color:var(--luz);overflow:hidden;-webkit-font-smoot
 
 <script>
 (function(){
-  const q = new URLSearchParams(location.search);
+  const oficial = /(^|\.)somoscoffe\.com$/.test(location.hostname);
+  const q = new URLSearchParams(oficial ? '' : location.search);   // en el dominio oficial no hay modos de prueba
   const demo = q.get('demo');
 
   /* ---------- Botones de vista previa: solo fuera del dominio oficial ---------- */
-  const oficial = /(^|\.)somoscoffe\.com$/.test(location.hostname);
   const nav = document.getElementById('demo');
   if (!oficial) {
     nav.hidden = false;
