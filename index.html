@@ -12,7 +12,7 @@
   gtag('config', 'G-GK6LQ2MV67');
 </script>
 <title>SOMOS Specialty Coffee | #74 Mejores Cafeterías de Sudamérica · Sucre, Bolivia</title>
-<meta name="description" content="SOMOS Specialty Coffee — #74 en Las 100 Mejores Cafeterías de Sudamérica 2025. Café de especialidad preparado con pasión y pastelería artesanal en Sucre, Bolivia. Km 7 #73, Local del Obelisco. Lun–Vie 8:00–20:30 · Sáb 16:00–20:00.">
+<meta name="description" content="SOMOS Specialty Coffee — #74 en Las 100 Mejores Cafeterías de Sudamérica 2025. Café de especialidad preparado con pasión y pastelería artesanal en Sucre, Bolivia. Km 7 #73, Local del Obelisco. Por ahora estamos sin servicio.">
 <meta name="keywords" content="somos specialty coffee, cafetería de especialidad sucre, café de especialidad bolivia, mejores cafeterías sudamérica 2025, top 100 coffee shops south america, pastelería artesanal sucre, brunch sucre bolivia, specialty coffee sucre, cafetería obelisco sucre, somos coffee">
 <meta name="robots" content="index, follow">
 <meta name="author" content="SOMOS Specialty Coffee">
@@ -65,8 +65,13 @@ body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif
 ::-webkit-scrollbar-track{background:var(--black)}
 ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
 
+/* AVISO SIN SERVICIO: para quitarlo al reabrir, revertir este commit */
+:root{--aviso:46px}
+.aviso{position:fixed;top:0;left:0;right:0;z-index:101;height:var(--aviso);padding:0 16px;display:flex;align-items:center;justify-content:center;gap:14px;background:var(--gold);color:#0a0a0a;font-size:.95rem;font-weight:600;white-space:nowrap}
+.aviso a{color:inherit;font-weight:500;text-underline-offset:3px}
+
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:22px 56px;display:flex;align-items:center;justify-content:space-between;transition:.3s}
+nav{position:fixed;top:var(--aviso);left:0;right:0;z-index:100;padding:22px 56px;display:flex;align-items:center;justify-content:space-between;transition:.3s}
 nav.scrolled{background:rgba(10,10,10,.96);backdrop-filter:blur(20px);padding:14px 56px;border-bottom:1px solid var(--border)}
 .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--white)}
 .nav-logo img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold)}
@@ -362,26 +367,6 @@ footer{background:var(--black);border-top:1px solid var(--border);padding:56px 5
     "latitude": -19.043792,
     "longitude": -65.262736
   },
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
-      "opens": "08:00",
-      "closes": "12:30"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
-      "opens": "15:30",
-      "closes": "20:30"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Saturday"],
-      "opens": "16:00",
-      "closes": "20:00"
-    }
-  ],
   "sameAs": [
     "https://www.instagram.com/somos_specialty_coffee/",
     "https://www.facebook.com/p/Somos-Pasteler%C3%ADa-y-Cafeter%C3%ADa-100090175716587/"
@@ -395,6 +380,12 @@ footer{background:var(--black);border-top:1px solid var(--border);padding:56px 5
 </script>
 </head>
 <body>
+
+<!-- AVISO SIN SERVICIO -->
+<div class="aviso" role="status">
+  <span data-i18n="aviso.text">Estamos sin servicio por ahora</span>
+  <a href="https://www.instagram.com/somos_specialty_coffee/" target="_blank" rel="noopener" data-i18n="aviso.link">Ver Instagram</a>
+</div>
 
 <!-- NAV -->
 <nav id="nav">
@@ -761,8 +752,7 @@ footer{background:var(--black);border-top:1px solid var(--border);padding:56px 5
             <div>
               <div class="visit-label" data-i18n="visit.hours.label">Horario</div>
               <div class="visit-text">
-                <div class="horario-row"><span class="horario-day" data-i18n="visit.day.weekday">Lun – Vie</span><span class="horario-time">8:00 – 12:30 &nbsp;·&nbsp; 15:30 – 20:30</span></div>
-                <div class="horario-row"><span class="horario-day" data-i18n="visit.day.saturday">Sábado</span><span class="horario-time">16:00 – 20:00</span></div>
+                <span data-i18n="visit.closed">Sin servicio por ahora</span>
               </div>
             </div>
           </div>
@@ -878,6 +868,7 @@ const translations = {
     'hero.eyebrow':'Specialty Coffee & Pastelería',
     'hero.h1':'Donde el café<br>es un <em>arte</em>',
     'hero.p':'Una cafetería de especialidad con alma propia. Café de especialidad, pastelería artesanal y un espacio pensado para nuestra tribu.',
+    'aviso.text':'Estamos sin servicio por ahora','aviso.link':'Ver Instagram','visit.closed':'Sin servicio por ahora',
     'hero.btn':'Ven a Visitarnos',
     'hero.award':'<strong>#74</strong> Las 100 Mejores Cafeterías de Sudamérica 2025',
     'hero.scroll':'Descubre',
@@ -933,6 +924,7 @@ const translations = {
     'hero.eyebrow':'Specialty Coffee & Pastry',
     'hero.h1':'Where coffee<br>is an <em>art</em>',
     'hero.p':'A specialty café with its own soul. Specialty coffee, artisan pastry and a space built for our tribe.',
+    'aviso.text':'We are temporarily closed','aviso.link':'See Instagram','visit.closed':'Temporarily closed',
     'hero.btn':'Come Visit Us',
     'hero.award':'<strong>#74</strong> The 100 Best Coffee Shops in South America 2025',
     'hero.scroll':'Discover',
@@ -990,8 +982,8 @@ const titleMap = {
   en: 'SOMOS Specialty Coffee | #74 Best Coffee Shops in South America · Sucre, Bolivia'
 };
 const descMap = {
-  es: 'SOMOS Specialty Coffee — #74 en Las 100 Mejores Cafeterías de Sudamérica 2025. Café de especialidad preparado con pasión y pastelería artesanal en Sucre, Bolivia. Km 7 #73, Local del Obelisco. Lun–Vie 8:00–20:30.',
-  en: 'SOMOS Specialty Coffee — #74 Best Coffee Shops in South America 2025. Carefully crafted specialty coffee and artisan pastry in Sucre, Bolivia. Km 7 #73, Local del Obelisco. Mon–Fri 8:00–20:30.'
+  es: 'SOMOS Specialty Coffee — #74 en Las 100 Mejores Cafeterías de Sudamérica 2025. Café de especialidad preparado con pasión y pastelería artesanal en Sucre, Bolivia. Km 7 #73, Local del Obelisco. Por ahora estamos sin servicio.',
+  en: 'SOMOS Specialty Coffee — #74 Best Coffee Shops in South America 2025. Carefully crafted specialty coffee and artisan pastry in Sucre, Bolivia. Km 7 #73, Local del Obelisco. We are temporarily closed.'
 };
 
 function applyLang(lang) {
