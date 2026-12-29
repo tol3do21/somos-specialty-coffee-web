@@ -69,6 +69,7 @@ body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif
 :root{--aviso:46px}
 .aviso{position:fixed;top:0;left:0;right:0;z-index:101;height:var(--aviso);padding:0 16px;display:flex;align-items:center;justify-content:center;gap:14px;background:var(--gold);color:#0a0a0a;font-size:.95rem;font-weight:600;white-space:nowrap}
 .aviso a{color:inherit;font-weight:500;text-underline-offset:3px}
+@media(max-width:400px){.aviso{font-size:.84rem;gap:10px;padding:0 10px}}
 
 /* NAV */
 nav{position:fixed;top:var(--aviso);left:0;right:0;z-index:100;padding:22px 56px;display:flex;align-items:center;justify-content:space-between;transition:.3s}
